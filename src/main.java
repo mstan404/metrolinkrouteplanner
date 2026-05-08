@@ -9,21 +9,29 @@ public class Main {
 
         
         try (BufferedReader br = new BufferedReader(new FileReader("Metrolink_times_linecolour.csv"))) {
+
             String line;
+           boolean firstLine = true;
 
+while ((line = br.readLine()) != null) {
 
-            while ((line = br.readLine()) != null) {
-                String[] parts = line.split(",");
+    if (firstLine) {
+        firstLine = false;
+        continue;
+    }
 
-                if (parts.length < 3) continue;
+    String[] parts = line.split(",");
 
-                String from = parts[0].trim();
-                String to = parts[1].trim();
-                double time = Double.parseDouble(parts[2].trim());
+    if (parts.length < 3) continue;
 
-                graph.addConnection(from, to, time);
-                graph.addConnection(to, from, time);
-            }
+    String from = parts[0].trim();
+    String to = parts[1].trim();
+    double time = Double.parseDouble(parts[2].trim());
+
+    graph.addConnection(from, to, time);
+    graph.addConnection(to, from, time);
+}
+
 
 
 
