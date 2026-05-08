@@ -1,5 +1,7 @@
 import java.util.*;
 
+// stores stations and their connections
+
 public class Graph {
     private Map<String, Station> stations = new HashMap <>();
         private Map<Station, List<Connection>> adjList = new HashMap<>();
@@ -10,6 +12,8 @@ public class Graph {
             return stations.get(name);
 
         }
+
+    // adds conection between two stations
 
         public void addConnection(String from, String to, double time) {
             Station s1 = getOrCreateStation(from);

@@ -5,15 +5,21 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
+
+        // creates graph objects and stores the stations and connections
         Graph graph = new Graph();
 
-        
+        // reads the stations and route data from the csv file
         try (BufferedReader br = new BufferedReader(new FileReader("Metrolink_times_linecolour.csv"))) {
 
             String line;
            boolean firstLine = true;
 
+// loops through eachh row in the csv file
+
 while ((line = br.readLine()) != null) {
+
+// skips header row in csv
 
     if (firstLine) {
         firstLine = false;
