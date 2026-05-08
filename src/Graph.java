@@ -26,6 +26,13 @@ public class Graph {
         }
 
         public Station getStation(String name) {
-            return stations.get(name);
+            
+            for (String key : stations.keySet()){
+
+                if (key.equalsIgnoreCase(name.trim())) {
+                    return stations.get(key);
+                }
+            }
+            return null;
         }
 }
