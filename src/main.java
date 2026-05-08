@@ -47,20 +47,37 @@ while ((line = br.readLine()) != null) {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter start station: ");
-        String startName = scanner.nextLine();
+        String startName = "";
+String endName = "";
 
-        System.out.print("Enter end station: ");
-        String endName = scanner.nextLine();
+Station start = null;
+Station end = null;
 
+// repeats until user enters valid station
+while (start == null) {
 
-        Station start = graph.getStation(startName);
-        Station end = graph.getStation(endName);
+    System.out.print("Enter start station: ");
+    startName = scanner.nextLine();
 
-        if (start == null || end == null) {
-            System.out.println("Invalid station.");
-            return;
-        }
+    start = graph.getStation(startName);
+
+    if (start == null) {
+        System.out.println("Invalid start station. Please try again.");
+    }
+}
+
+// repeeats everything until the user enters a valid station
+while (end == null) {
+
+    System.out.print("Enter destination station: ");
+    endName = scanner.nextLine();
+
+    end = graph.getStation(endName);
+
+    if (end == null) {
+        System.out.println("Invalid destination station. Please try again.");
+    }
+}
 
 
 
